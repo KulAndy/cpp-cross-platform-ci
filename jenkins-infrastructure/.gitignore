@@ -1,0 +1,7 @@
+# Jenkins secrets
+.env
+ssh/agent_key
+ssh/agent_key.pub
+
+# Jenkins data
+jenkins_home/

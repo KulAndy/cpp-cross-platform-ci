@@ -1,0 +1,69 @@
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cpp-jenkins-controller
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      CASC_JENKINS_CONFIG: /var/jenkins_home/casc_configs/jenkins.yaml
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=false"
+      JENKINS_ADMIN_ID: ${JENKINS_ADMIN_ID:?Set JENKINS_ADMIN_ID}
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?Set JENKINS_ADMIN_PASSWORD}
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - ./casc:/var/jenkins_home/casc_configs:ro
+    secrets:
+      - agent_ssh_private_key
+    depends_on:
+      - agent-ubuntu
+      - agent-debian
+      - agent-alpine
+    networks:
+      - jenkins-network
+
+  agent-ubuntu:
+    build:
+      context: ./agents
+      dockerfile: ubuntu/Dockerfile
+    container_name: cpp-agent-ubuntu
+    restart: unless-stopped
+    volumes:
+      - ./ssh/agent_key.pub:/run/keys/agent_key.pub:ro
+    networks:
+      - jenkins-network
+
+  agent-debian:
+    build:
+      context: ./agents
+      dockerfile: debian/Dockerfile
+    container_name: cpp-agent-debian
+    restart: unless-stopped
+    volumes:
+      - ./ssh/agent_key.pub:/run/keys/agent_key.pub:ro
+    networks:
+      - jenkins-network
+
+  agent-alpine:
+    build:
+      context: ./agents
+      dockerfile: alpine/Dockerfile
+    container_name: cpp-agent-alpine
+    restart: unless-stopped
+    volumes:
+      - ./ssh/agent_key.pub:/run/keys/agent_key.pub:ro
+    networks:
+      - jenkins-network
+
+volumes:
+  jenkins_home:
+
+secrets:
+  agent_ssh_private_key:
+    file: ./ssh/agent_key
+
+networks:
+  jenkins-network:
+    driver: bridge

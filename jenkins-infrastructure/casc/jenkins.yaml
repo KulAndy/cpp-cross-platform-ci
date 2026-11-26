@@ -1,0 +1,87 @@
+jenkins:
+  systemMessage: |
+    C++ Cross Platform CI/CD
+    Jenkins Controller configured using JCasC.
+
+  numExecutors: 0
+  mode: NORMAL
+
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+  nodes:
+
+    - permanent:
+        name: "agent-ubuntu"
+        nodeDescription: "Ubuntu 26.04 - GCC toolchain"
+        remoteFS: "/home/jenkins/agent"
+        numExecutors: 2
+        labelString: "linux ubuntu gcc cmake"
+        mode: NORMAL
+        retentionStrategy: "always"
+        launcher:
+          ssh:
+            host: "agent-ubuntu"
+            port: 22
+            credentialsId: "jenkins-agent-ssh"
+            launchTimeoutSeconds: 60
+            maxNumRetries: 10
+            retryWaitTime: 15
+            sshHostKeyVerificationStrategy: "nonVerifyingKeyVerificationStrategy"
+
+    - permanent:
+        name: "agent-debian"
+        nodeDescription: "Debian - Clang toolchain"
+        remoteFS: "/home/jenkins/agent"
+        numExecutors: 2
+        labelString: "linux debian clang cmake"
+        mode: NORMAL
+        retentionStrategy: "always"
+        launcher:
+          ssh:
+            host: "agent-debian"
+            port: 22
+            credentialsId: "jenkins-agent-ssh"
+            launchTimeoutSeconds: 60
+            maxNumRetries: 10
+            retryWaitTime: 15
+            sshHostKeyVerificationStrategy: "nonVerifyingKeyVerificationStrategy"
+
+    - permanent:
+        name: "agent-alpine"
+        nodeDescription: "Alpine Linux - GCC musl toolchain"
+        remoteFS: "/home/jenkins/agent"
+        numExecutors: 2
+        labelString: "linux alpine gcc musl cmake"
+        mode: NORMAL
+        retentionStrategy: "always"
+        launcher:
+          ssh:
+            host: "agent-alpine"
+            port: 22
+            credentialsId: "jenkins-agent-ssh"
+            launchTimeoutSeconds: 60
+            maxNumRetries: 10
+            retryWaitTime: 15
+            sshHostKeyVerificationStrategy: "nonVerifyingKeyVerificationStrategy"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - basicSSHUserPrivateKey:
+              scope: SYSTEM
+              id: "jenkins-agent-ssh"
+              username: "jenkins"
+              description: "SSH key for Jenkins build agents"
+              privateKeySource:
+                directEntry:
+                  privateKey: "${readFile:/run/secrets/agent_ssh_private_key}"
