@@ -4,11 +4,16 @@ pipeline {
 
     options {
         timestamps()
+        ansiColor('xterm')
         disableConcurrentBuilds()
-        buildDiscarder(logRotator(
-            numToKeepStr: '20',
-            artifactNumToKeepStr: '10'
-        ))
+        buildDiscarder(
+            logRotator(
+                daysToKeepStr: '30',
+                numToKeepStr: '20',
+                artifactDaysToKeepStr: '30',
+                artifactNumToKeepStr: '10'
+            )
+        )
     }
 
     stages {
@@ -106,6 +111,7 @@ pipeline {
         }
         always {
             echo "Finished build: ${env.BUILD_TAG}"
+            cleanWs()
         }
     }
 }

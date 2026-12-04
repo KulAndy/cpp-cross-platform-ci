@@ -1,10 +1,11 @@
+
 jenkins:
   systemMessage: |
     C++ Cross Platform CI/CD
     Jenkins Controller configured using JCasC.
 
   numExecutors: 0
-  mode: NORMAL
+  mode: EXCLUSIVE
 
   securityRealm:
     local:
@@ -18,14 +19,13 @@ jenkins:
       allowAnonymousRead: false
 
   nodes:
-
     - permanent:
         name: "agent-ubuntu"
-        nodeDescription: "Ubuntu 26.04 - GCC toolchain"
+        nodeDescription: "Ubuntu - GCC toolchain"
         remoteFS: "/home/jenkins/agent"
         numExecutors: 2
         labelString: "linux ubuntu gcc cmake"
-        mode: NORMAL
+        mode: EXCLUSIVE
         retentionStrategy: "always"
         launcher:
           ssh:
@@ -43,7 +43,7 @@ jenkins:
         remoteFS: "/home/jenkins/agent"
         numExecutors: 2
         labelString: "linux debian clang cmake"
-        mode: NORMAL
+        mode: EXCLUSIVE
         retentionStrategy: "always"
         launcher:
           ssh:
@@ -61,7 +61,7 @@ jenkins:
         remoteFS: "/home/jenkins/agent"
         numExecutors: 2
         labelString: "linux alpine gcc musl cmake"
-        mode: NORMAL
+        mode: EXCLUSIVE
         retentionStrategy: "always"
         launcher:
           ssh:
@@ -85,10 +85,11 @@ credentials:
               privateKeySource:
                 directEntry:
                   privateKey: "${readFile:/run/secrets/agent_ssh_private_key}"
+
           - usernamePassword:
               scope: GLOBAL
-              id: github-user-token
-              description: GitHub Username and Personal Access Token
+              id: "github-user-token"
+              description: "GitHub Username and Personal Access Token"
               username: "${GITHUB_OWNER}"
               password: "${GITHUB_TOKEN}"
 

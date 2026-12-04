@@ -1,16 +1,58 @@
+
+# ==========================================
+# Configuration as Code
+# ==========================================
 configuration-as-code
 job-dsl
+
+# ==========================================
+# Pipeline
+# ==========================================
 workflow-aggregator
 workflow-multibranch
+
+# ==========================================
+# Git and GitHub integration
+# ==========================================
 git
 github
 github-branch-source
+
+# ==========================================
+# Credentials and SSH agents
+# ==========================================
 credentials
 credentials-binding
 plain-credentials
-ssh-slaves
 ssh-credentials
+ssh-slaves
+
+# ==========================================
+# Test reports
+# ==========================================
 junit
+
+# ==========================================
+# Pipeline visualization
+# ==========================================
+pipeline-stage-view
+pipeline-graph-view
+
+# ==========================================
+# Build management
+# ==========================================
+rebuild
+build-name-setter
+
+# ==========================================
+# Static analysis
+# ==========================================
+warnings-ng
+
+# ==========================================
+# Console and workspace
+# ==========================================
 timestamper
+ansicolor
 ws-cleanup
 pipeline-utility-steps
