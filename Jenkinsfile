@@ -91,6 +91,7 @@ pipeline {
                                 --enable=warning,performance,portability \
                                 --error-exitcode=1 \
                                 --suppressions-list=cppcheck.suppressions \
+                                --library=googletest \
                                 -I include src tests
                         '''
                     }

@@ -32,7 +32,7 @@ TEST(CalculatorTests, Divide)
 
 TEST(CalculatorTests, DivideByZero)
 {
-    EXPECT_THROW(calculator.divide(10.0, 0.0), std::invalid_argument);
+    EXPECT_THROW((void)calculator.divide(10.0, 0.0), std::invalid_argument);
 }
 
 } // namespace
