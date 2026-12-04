@@ -36,6 +36,12 @@ pipeline {
                             ctest --test-dir build/ci-gcc --output-on-failure
                         '''
                     }
+
+                    post {
+                        always {
+                            cleanWs()
+                        }
+                    }
                 }
 
                 stage('Debian - Clang') {
@@ -57,6 +63,12 @@ pipeline {
                             clang-tidy -p build/ci-clang \
                                 src/calculator.cpp src/main.cpp
                         '''
+                    }
+
+                    post {
+                        always {
+                            cleanWs()
+                        }
                     }
                 }
 
@@ -81,6 +93,12 @@ pipeline {
                                 --suppressions-list=cppcheck.suppressions \
                                 -I include src tests
                         '''
+                    }
+
+                    post {
+                        always {
+                            cleanWs()
+                        }
                     }
                 }
 
@@ -111,7 +129,6 @@ pipeline {
         }
         always {
             echo "Finished build: ${env.BUILD_TAG}"
-            cleanWs()
         }
     }
 }
