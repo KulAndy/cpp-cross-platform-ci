@@ -3,20 +3,32 @@
 
 #include <stdexcept>
 
-namespace tinycore {
+namespace tinycore
+{
 
-double Calculator::add(double a, double b) const { return a + b; }
+double Calculator::add(double a, double b) const
+{
+    return a + b;
+}
 
-double Calculator::subtract(double a, double b) const { return a - b; }
+double Calculator::subtract(double a, double b) const
+{
+    return a - b;
+}
 
-double Calculator::multiply(double a, double b) const { return a * b; }
+double Calculator::multiply(double a, double b) const
+{
+    return a * b;
+}
 
-double Calculator::divide(double a, double b) const {
-  if (b == 0.0) {
-    throw std::invalid_argument("division by zero");
-  }
+double Calculator::divide(double a, double b) const
+{
+    if (b == 0.0)
+    {
+        throw std::invalid_argument("division by zero");
+    }
 
-  return a / b;
+    return a / b;
 }
 
 } // namespace tinycore
