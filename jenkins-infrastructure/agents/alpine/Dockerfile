@@ -14,6 +14,7 @@ RUN adduser -D \
     -h /home/jenkins \
     -s /bin/sh \
     jenkins \
+    && passwd -d jenkins \
     && mkdir -p /home/jenkins/agent \
     && chown -R jenkins:jenkins /home/jenkins
 
