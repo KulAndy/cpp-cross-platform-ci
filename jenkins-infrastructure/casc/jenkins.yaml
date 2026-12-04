@@ -85,3 +85,12 @@ credentials:
               privateKeySource:
                 directEntry:
                   privateKey: "${readFile:/run/secrets/agent_ssh_private_key}"
+          - usernamePassword:
+              scope: GLOBAL
+              id: github-user-token
+              description: GitHub Username and Personal Access Token
+              username: "${GITHUB_OWNER}"
+              password: "${GITHUB_TOKEN}"
+
+jobs:
+  - file: /var/jenkins_home/jobdsl/jobs.groovy

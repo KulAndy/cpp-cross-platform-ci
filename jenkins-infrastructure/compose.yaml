@@ -12,9 +12,14 @@ services:
       JAVA_OPTS: "-Djenkins.install.runSetupWizard=false"
       JENKINS_ADMIN_ID: ${JENKINS_ADMIN_ID:?Set JENKINS_ADMIN_ID}
       JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?Set JENKINS_ADMIN_PASSWORD}
+
+      GITHUB_OWNER: ${GITHUB_OWNER:?Set GITHUB_OWNER}
+      GITHUB_REPO: ${GITHUB_REPO:?Set GITHUB_REPO}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:?Set GITHUB_TOKEN}
     volumes:
       - jenkins_home:/var/jenkins_home
       - ./casc:/var/jenkins_home/casc_configs:ro
+      - ./jobdsl:/var/jenkins_home/jobdsl:ro
     secrets:
       - agent_ssh_private_key
     depends_on:

@@ -3,6 +3,7 @@ job-dsl
 workflow-aggregator
 workflow-multibranch
 git
+github
 github-branch-source
 credentials
 credentials-binding
